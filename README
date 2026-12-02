@@ -1,0 +1,50 @@
+selfauth
+
+A terminal-based (node.js reliant) authenticator, that stores user data in an encrypted format, on their own computer.
+
+ (Warning: Tested on Linux, Ubuntu-based only. Any information about the presence, or lack thereof, of any bug relating to this would be appreciated.)
+
+Copyright:
+CC0 Public domain, 2026 Quinn (quinn@venaticorum.name)
+Privacy-Policy:
+The script is fully offline. No information about you comes to anyone (including me) via the script at all.
+Donations:
+If this is of use to you, consider donating: https://venaticorum.name/donate
+
+Works with node.js (>=v22.23.5)
+
+On first running you will be prompted to enter a password. This password will be used to encrypt your authentication secrets (and relating info) on disk.
+
+Add auth-tokens via "node selfauth.js add"
+Give it a name (e.g. "Github: Beta-Canum-Venaticorum")
+Enter the secret (e.g. "ABC835HU825NKFV9HGG789")
+The length of the code (usually 6)
+The time (seconds) a given code will be valid for (usually 30)
+The algorithm to be used (if you don't know, it's probably SHA1)
+
+Show the codes via "node selfauth.js list"
+It will print all of the current codes, and the next codes, as well as how long until they stop being valid,
+Show the codes via "node selfauth.js run"
+Same as 'list', except it will continuously update. i.e. When the current code(s) expire, it will update to the new codes.
+
+Remove auth-tokens via "node selfauth.js remove [name]"
+It will remove the auth token with that name
+
+Change the password you set via "node selfauth.js passwd"
+Enter the old password, and the new one (twice).
+
+Check if a code is valid via "node selfauth.js verify"
+checks if a code is valid for the current secret
+
+Auto-add exported entries via "node selfauth.js import [file]"
+Adds the entries in the file (assumes Proton's format (v1)).
+
+Get config info via "node selfauth.js info"
+Displays information about the current configuration
+
+Help! via "node selfauth.js help [[command]]"
+shows the help dialog (if [command] is specified, then it'll be specifically for that command).
+
+Remove the password via "node selfauth.js decrypt" (Unrecommended)
+After entering the password, and confirming, it will save the file in plain json, unencrypted. Any app/person with
+access to your computer will be able to see & save the secrets used to generate MFA codes. 
